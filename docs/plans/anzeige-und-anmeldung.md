@@ -1,6 +1,6 @@
 # Plan: Anzeige wählbar, Anmeldung mit eigener PIN, eigene Apps
 
-Stand 07.12.2026 · nur Plan, nichts gebaut · Bau erst nach Freigabe durch Stefan
+Stand 08.12.2026 · nur Plan, nichts gebaut · Bau erst nach Freigabe durch Stefan
 
 Heute ist Rosenweg Kiosk ein Launcher: Diashow sofort, alles andere hinter der Geräte-PIN der
 Technik. Neu soll der Fernseher ohne Anmeldung wahlweise die Diashow oder die Infoanzeige zeigen,
@@ -16,6 +16,10 @@ und Bewohner melden sich mit ihrer Telefon-PIN an und bekommen ihre eigenen Apps
 | Fremde Apps (Netflix …) | **fester Android-Benutzer je Person** auf dem Fernseher: Anmeldungen in Apps bleiben erhalten |
 | Kiosk-Einstellungen je Person | im Backend, nach der Anmeldung wiederhergestellt (auch auf einem anderen Fernseher) |
 | Vorgehen | erst Plan, dann Bau auf Freigabe |
+| Benutzer voll (08.12.) | **der am längsten nicht mehr angemeldete Benutzer** wird gelöscht (mit seinen App-Daten), dann der neue angelegt |
+| Namen am Bildschirm (08.12.) | **voller Name** auf den Kacheln |
+| Welche Fernseher (08.12.) | **alle mit Rosenweg Kiosk** |
+| Kinder (08.12.) | keine eigenen Regeln, Kinder gibt es dort nicht |
 
 Die Geräte-PIN der Technik bleibt, wie sie ist (Android-Einstellungen, Kiosk-Einstellungen,
 Kopplung). Die Personen-Anmeldung ist ein zweiter Weg daneben.
@@ -51,10 +55,11 @@ Fernseher nicht lesen (kein NFC).
 |---|---|
 | eingeschaltet, niemand angemeldet | Diashow oder Infoanzeige (`display.rosenweg4303.ch?haus=N`, Haus aus /stationen) |
 | Taste gedrückt | Auswahl: „Anmelden“ (Person) oder Geräte-PIN (Technik) |
-| Anmelden mit Namen | Kacheln der Personen, die auf diesem Fernseher schon einen Benutzer haben, dazu „Andere Person“ (Liste der Bewohner des Hauses) → Telefon-PIN |
+| Anmelden mit Namen | Kacheln mit vollem Namen der Personen, die auf diesem Fernseher schon einen Benutzer haben, dazu „Andere Person“ (Liste der Bewohner des Hauses) → Telefon-PIN |
 | Anmelden mit QR | Fernseher zeigt QR; die Person bestätigt mit einer Rosenweg-App auf dem Handy (wie „Mit dem Handy anmelden“ aus rosenweg-basis) → Telefon-PIN |
 | PIN richtig | Kiosk wechselt in den Android-Benutzer der Person (beim ersten Mal anlegen, Apps aus dem TV-Katalog einrichten), lädt die Kiosk-Einstellungen aus dem Backend und zeigt ihre Apps |
 | 10 min ohne Bedienung oder „Abmelden“ | zurück zum Gerätebenutzer, Diashow bzw. Anzeige; der Benutzer der Person bleibt mit seinen Daten liegen |
+| neue Person, alle Plätze belegt | der Benutzer, der am längsten nicht mehr angemeldet war, wird samt App-Daten gelöscht; seine Kiosk-Einstellungen bleiben im Backend. Kommt er wieder, bekommt er einen neuen Benutzer und muss sich in Netflix & Co. neu anmelden |
 | falsche PIN | Wartezeit wie heute (ab dem 3. Fehlversuch 30 s, verdoppelt, höchstens 15 min), je Person und je Fernseher; Protokoll in der API |
 
 ## Bausteine
@@ -70,15 +75,10 @@ Fernseher nicht lesen (kein NFC).
 | TV-Katalog | Apps (Paket, Name), für welche Personen/Gruppen, je Haus oder Fernseher | API + /stationen |
 | Einstellungen je Person | Favoriten, Reihenfolge, zuletzt genutzt | API, Tabelle je Person |
 
-## Offene Fragen (vor dem Bau klären)
+## Offene Fragen
 
-1. **Wenn die Benutzer voll sind:** Der Fernseher erlaubt nur wenige Benutzer. Wer fliegt raus,
-   wenn eine neue Person sich anmeldet: der am längsten nicht genutzte (mit seinen Netflix-Daten)?
-   Oder feste Plätze, auf /stationen vergeben?
-2. **Namen auf dem Bildschirm:** Die Kacheln zeigen am Fernseher in einem gemeinsamen Raum, wer
-   dort angemeldet war. Voller Name, Vorname, oder nur „Andere Person“ + QR?
-3. **Welche Fernseher:** alle Kiosk-Fernseher oder nur bestimmte (z. B. Gemeinschaftsraum)?
-4. **Kinder:** eigene Freigaben im TV-Katalog oder ganz ohne Anmeldung?
+Keine mehr; die vier Fragen vom 07.12. hat Stefan am 08.12. entschieden (siehe Entscheide).
+Offen ist nur, was der Test in Schritt 1 zeigt.
 
 ## Reihenfolge
 

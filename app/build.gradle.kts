@@ -16,14 +16,18 @@ val keystoreDatei: File? = listOfNotNull(
 
 android {
     namespace = "ch.rosenweg4303.kiosk"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "ch.rosenweg4303.kiosk"
         minSdk = 28
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.1.4"
+        versionCode = 9
+        versionName = "1.1.5"
     }
 
     signingConfigs {
@@ -46,8 +50,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
 
     lint {
@@ -62,5 +66,5 @@ base {
 
 dependencies {
     // Rosenweg Updater aus commons-rosenweg: "Nach Updates suchen" in den Kiosk-Einstellungen
-    implementation("ch.rosenweg4303:updater:0.1.8")   // 0.1.6: eigene Meldungsnummer, jetztPruefen, Versionsstand ans NOC
+    implementation("ch.rosenweg4303:updater:0.2.0")   // 0.1.6: eigene Meldungsnummer, jetztPruefen, Versionsstand ans NOC
 }

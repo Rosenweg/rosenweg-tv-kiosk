@@ -26,8 +26,8 @@ android {
         applicationId = "ch.rosenweg4303.kiosk"
         minSdk = 28
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.1.5"
+        versionCode = 10
+        versionName = "1.1.6"
     }
 
     signingConfigs {
@@ -66,5 +66,5 @@ base {
 
 dependencies {
     // Rosenweg Updater aus commons-rosenweg: "Nach Updates suchen" in den Kiosk-Einstellungen
-    implementation("ch.rosenweg4303:updater:0.2.0")   // 0.1.6: eigene Meldungsnummer, jetztPruefen, Versionsstand ans NOC
+    implementation("ch.rosenweg4303:updater:0.2.1")   // 0.1.6: eigene Meldungsnummer, jetztPruefen, Versionsstand ans NOC
 }
